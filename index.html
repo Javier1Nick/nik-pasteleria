@@ -2,47 +2,441 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NiK! Pastelería</title>
-    <style>
-        body {
-            background: #fff8ed;
-            color: #294a75;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin: 0;
-        }
-        header {
-            background: #b9dfff;
-            padding: 25px;
-        }
-        h1 {
-            font-size: 60px;
-            margin: 0;
-        }
-        main {
-            padding: 70px 20px;
-        }
-        button {
-            background: #b9dfff;
-            color: #294a75;
-            border: none;
-            border-radius: 25px;
-            padding: 15px 30px;
-            font-size: 16px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NiK! Pastelería</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+:root {
+    --azul: #123b80;
+    --celeste: #b9d9fa;
+    --crema: #fff9f1;
+    --rosa: #ff91b0;
+}
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: var(--crema);
+    color: var(--azul);
+}
+button {
+    font: inherit;
+    cursor: pointer;
+    color: var(--azul);
+}
+header {
+    background: #e1edfc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 4%;
+    gap: 20px;
+}
+.logo {
+    width: 135px;
+}
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+nav a {
+    text-decoration: none;
+    color: var(--azul);
+    font-weight: bold;
+}
+.inicio {
+    background: var(--celeste);
+    padding: 12px 22px;
+    border-radius: 30px;
+}
+.bloqueado {
+    text-align: center;
+    font-weight: bold;
+    opacity: .7;
+}
+.proximamente {
+    display: block;
+    font-size: 11px;
+    background: #82a9dc;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-top: 4px;
+}
+.carrito {
+    position: relative;
+    border: none;
+    background: white;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+}
+.contador {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--rosa);
+    border-radius: 50%;
+    min-width: 23px;
+    padding: 4px;
+    font-size: 13px;
+}
+.portada {
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 25px 15%;
+    background-color: #b8d9fc;
+    background-image:
+        linear-gradient(90deg, #ffffff26 50%, transparent 50%),
+        linear-gradient(#ffffff26 50%, transparent 50%);
+    background-size: 80px 80px;
+}
+.marca {
+    width: 45%;
+    z-index: 1;
+}
+.marca img {
+    width: 100%;
+    display: block;
+}
+.nickii {
+    width: 48%;
+    max-width: 380px;
+    z-index: 1;
+}
+.decoracion {
+    position: absolute;
+    pointer-events: none;
+}
+.keke {
+    width: 19%;
+    bottom: 10px;
+    left: 0;
+    transform: rotate(-8deg);
+}
+.cupcake {
+    width: 15%;
+    right: 1%;
+    top: 20px;
+}
+.brownie {
+    width: 17%;
+    right: 0;
+    bottom: 10px;
+}
+.estrellas {
+    width: 11%;
+    left: 3%;
+    top: 15px;
+}
+.corazon {
+    width: 7%;
+    right: 17%;
+    top: 25px;
+}
+.catalogo {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 4% 65px;
+}
+.catalogo h2 {
+    font-size: 30px;
+}
+.productos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.producto {
+    background: white;
+    padding: 8px;
+    border-radius: 24px;
+    box-shadow: 0 3px 8px #183c7020;
+    overflow: hidden;
+}
+.foto {
+    background: #e5effc;
+    border-radius: 18px;
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.foto img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+.info {
+    padding: 10px;
+}
+.info h3 {
+    margin: 5px 0;
+    font-size: 19px;
+}
+.precio {
+    margin: 8px 0 15px;
+}
+.agregar {
+    background: var(--celeste);
+    border: none;
+    border-radius: 25px;
+    padding: 12px;
+    width: 100%;
+    font-weight: bold;
+}
+.agregar:hover {
+    background: #9ac6f5;
+}
+footer {
+    background: #e1edfc;
+    padding: 25px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+footer img {
+    width: 120px;
+}
+.whatsapp {
+    background: #10af79;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px;
+    font-weight: bold;
+}
+dialog {
+    border: none;
+    border-radius: 24px;
+    padding: 25px;
+    width: min(420px, 92%);
+    color: var(--azul);
+}
+dialog::backdrop {
+    background: #102b6555;
+}
+.linea {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+.cantidad {
+    white-space: nowrap;
+}
+.cantidad button, .cerrar {
+    border: none;
+    background: var(--celeste);
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+.cerrar {
+    float: right;
+}
+@media(max-width: 800px) {
+    header {
+        flex-wrap: wrap;
+    }
+    nav {
+        order: 3;
+        width: 100%;
+        gap: 12px;
+        font-size: 12px;
+    }
+    .logo {
+        width: 100px;
+    }
+    .portada {
+        min-height: 260px;
+        padding: 25px 8%;
+        gap: 5px;
+    }
+    .productos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .foto {
+        height: 150px;
+    }
+    .catalogo h2 {
+        font-size: 24px;
+    }
+    .info h3 {
+        font-size: 16px;
+    }
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+</style>
 </head>
+
 <body>
-    <header>
-        <h1>NiK!</h1>
-        <p>PASTELERÍA</p>
-    </header>
-    <main>
-        <h2>¡Bienvenidos a NiK!</h2>
-        <p>Un pequeño mundo lleno de dulzura.</p>
-        <button>Próximamente</button>
-    </main>
+
+<header>
+    <a href="#inicio">
+        <img class="logo" src="logo.png" alt="NiK! Pastelería">
+    </a>
+
+    <nav>
+        <a class="inicio" href="#inicio">⌂ Inicio</a>
+        <a href="#catalogo">Postres y kekes</a>
+
+        <div class="bloqueado">
+            🔒 Tortas
+            <span class="proximamente">Próximamente</span>
+        </div>
+
+        <div class="bloqueado">
+            🔒 Personaliza
+            <span class="proximamente">Próximamente</span>
+        </div>
+
+        <div class="bloqueado">
+            🔒 Bebidas
+            <span class="proximamente">Próximamente</span>
+        </div>
+    </nav>
+
+    <button class="carrito" onclick="abrirCarrito()" aria-label="Abrir carrito">
+        🛒
+        <span class="contador" id="contador">0</span>
+    </button>
+</header>
+
+<section class="portada" id="inicio">
+
+    <img class="decoracion estrellas" src="decoraciones.png" alt="">
+    <img class="decoracion keke" src="cake_slice.png" alt="">
+    <img class="decoracion cupcake" src="cupcake.png" alt="">
+    <img class="decoracion brownie" src="brownie.png" alt="">
+    <img class="decoracion corazon" src="corazon.png" alt="">
+
+    <div class="marca">
+        <img src="logo.png" alt="NiK! Pastelería">
+        <img src="frase.png" alt="Un pequeño mundo lleno de dulzura">
+    </div>
+
+    <img class="nickii" src="nickii.png" alt="Nickii">
+
+</section>
+
+<section class="catalogo" id="catalogo">
+    <h2>✦ Postres y kekes</h2>
+    <p>Catálogo de demostración</p>
+    <div class="productos" id="productos"></div>
+</section>
+
+<footer>
+    <img src="logo.png" alt="NiK! Pastelería">
+    <span>Un pequeño mundo lleno de dulzura ♡</span>
+    <button class="whatsapp" onclick="abrirCarrito()">
+        Haz tu pedido por WhatsApp
+    </button>
+</footer>
+
+<dialog id="ventanaCarrito">
+    <button class="cerrar" onclick="document.getElementById('ventanaCarrito').close()">✕</button>
+    <h2>Mi carrito 🛒</h2>
+    <div id="listaCarrito"></div>
+    <h3 id="total">Total: S/ 0.00</h3>
+    <button class="whatsapp" onclick="enviarPedido()">Pedir por WhatsApp</button>
+</dialog>
+
+<script>
+const productos = [
+    {nombre: "Keke de arándanos", precio: 20, imagen: "cupcake.png"},
+    {nombre: "Keke de naranja marmoleado", precio: 20, imagen: "cake_slice.png"},
+    {nombre: "Keke de plátano", precio: 20, imagen: "cake_slice.png"},
+    {nombre: "Keke de Oreo", precio: 15, imagen: "brownie.png"}
+];
+
+const carrito = {};
+
+function dinero(valor) {
+    return "S/ " + valor.toFixed(2);
+}
+
+document.getElementById("productos").innerHTML =
+    productos.map((p, i) => `
+        <article class="producto">
+            <div class="foto">
+                <img src="${p.imagen}" alt="Ilustración referencial">
+            </div>
+            <div class="info">
+                <h3>${p.nombre}</h3>
+                <p class="precio">${dinero(p.precio)}</p>
+                <button class="agregar" onclick="cambiar(${i}, 1)">
+                    🛒 Agregar
+                </button>
+            </div>
+        </article>
+    `).join("");
+
+function cambiar(i, cantidad) {
+    carrito[i] = Math.max(0, (carrito[i] || 0) + cantidad);
+    actualizar();
+}
+
+function actualizar() {
+    let total = 0;
+    let unidades = 0;
+    let contenido = "";
+
+    productos.forEach((p, i) => {
+        const cantidad = carrito[i] || 0;
+        if (cantidad > 0) {
+            unidades += cantidad;
+            total += p.precio * cantidad;
+            contenido += `
+                <div class="linea">
+                    <div>
+                        <strong>${p.nombre}</strong>
+                        <p>${dinero(p.precio * cantidad)}</p>
+                    </div>
+                    <div class="cantidad">
+                        <button onclick="cambiar(${i}, -1)">−</button>
+                        ${cantidad}
+                        <button onclick="cambiar(${i}, 1)">+</button>
+                    </div>
+                </div>`;
+        }
+    });
+
+    document.getElementById("contador").textContent = unidades;
+    document.getElementById("listaCarrito").innerHTML =
+        contenido || "<p>Tu carrito está vacío.</p>";
+    document.getElementById("total").textContent =
+        "Total: " + dinero(total);
+}
+
+function abrirCarrito() {
+    actualizar();
+    document.getElementById("ventanaCarrito").showModal();
+}
+
+function enviarPedido() {
+    alert("Los pedidos por WhatsApp estarán disponibles próximamente.");
+}
+</script>
+
 </body>
 </html>
