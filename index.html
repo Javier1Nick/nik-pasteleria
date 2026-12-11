@@ -433,9 +433,37 @@ function abrirCarrito() {
     document.getElementById("ventanaCarrito").showModal();
 }
 
+
 function enviarPedido() {
-    alert("Los pedidos por WhatsApp estarán disponibles próximamente.");
+    let mensaje = "¡Hola, NiK! Pastelería! 🐰💙\n";
+    mensaje += "Quisiera realizar el siguiente pedido:\n\n";
+
+    let total = 0;
+
+    productos.forEach((p, i) => {
+        const cantidad = carrito[i] || 0;
+
+        if (cantidad > 0) {
+            mensaje += `• ${cantidad} x ${p.nombre} - ${dinero(p.precio * cantidad)}\n`;
+            total += p.precio * cantidad;
+        }
+    });
+
+    if (total === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+    }
+
+    mensaje += `\nTotal: ${dinero(total)}`;
+    mensaje += "\n\n¡Gracias!";
+
+    window.open(
+        "https://wa.me/51994072019?text=" +
+        encodeURIComponent(mensaje),
+        "_blank"
+    );
 }
+
 </script>
 
 </body>
